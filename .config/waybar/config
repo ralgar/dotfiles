@@ -167,7 +167,7 @@
             "activated": "",
             "deactivated": ""
         },
-        "timeout": "20",
+        "timeout": 20,
         "tooltip-format-activated": "Idle Inhibitor: Active",
         "tooltip-format-deactivated": "Idle Inhibitor: Inactive"
     },
