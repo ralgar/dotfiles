@@ -1,9 +1,9 @@
 [Unit]
 Description=Open WebUI
-Requires=openwebui.volume llama-cpp.container
+Requires=openwebui.volume
 
 [Container]
-Image=ghcr.io/open-webui/open-webui:v0.11.4
+Image=ghcr.io/open-webui/open-webui:v0.13.5
 ContainerName=openwebui
 Pod=local-llm.pod
 
