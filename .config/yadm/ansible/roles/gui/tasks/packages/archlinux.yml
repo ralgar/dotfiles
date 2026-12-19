@@ -3,12 +3,12 @@
   community.general.pacman:
     name:
       - alacritty
-      - gammastep
       - grim
       - hypridle
       - hyprland
       - hyprlock
       - hyprpaper
+      - hyprsunset
       - jq
       - libnotify
       - mako

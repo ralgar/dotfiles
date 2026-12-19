@@ -82,7 +82,10 @@ hl.config({
         disable_splash_rendering = true
     },
     render = {
-        direct_scanout = 2
+        direct_scanout = 2,
+        ctm_animation = 0,  -- Apply filter changes in one step. Fading them is a display commit per step, which hitches.
+        non_shader_cm = 0,  -- Needed for the next option to take effect. Shaderless colour management stays off, as with the default.
+        non_shader_cm_interop = 0,  -- Turn off hyprsunset's filter for any fullscreen window.
     }
 })
 
@@ -150,6 +153,10 @@ hl.bind("XF86AudioMute", hl.dsp.exec_cmd("amixer -q set Master toggle"))
 hl.bind("XF86AudioLowerVolume", hl.dsp.exec_cmd("amixer -q set Master 5%-"), { repeating = true })
 hl.bind("XF86AudioRaiseVolume", hl.dsp.exec_cmd("amixer -q set Master 5%+"), { repeating = true })
 
+-- Brightness Controls (gamma)
+hl.bind("XF86MonBrightnessUp", hl.dsp.exec_cmd("hyprctl hyprsunset gamma +10"), { repeating = true, locked = true, })
+hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("hyprctl hyprsunset gamma -10"), { repeating = true, locked = true, })
+
 -- Microphone Controls (persistent toggle and Push-to-Talk)
 hl.bind("SHIFT + XF86Calculator", hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ toggle"))
 hl.bind("XF86Calculator", hl.dsp.exec_cmd("pactl set-source-mute @DEFAULT_SOURCE@ 0"))
@@ -184,7 +191,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hyprpaper")
     hl.exec_cmd("waybar")
     hl.exec_cmd("mpd")
-    hl.exec_cmd("gammastep")
+    hl.exec_cmd("hyprsunset")
     hl.exec_cmd("mako")
     hl.exec_cmd("hypridle")
     hl.exec_cmd("nm-applet")
