@@ -6,8 +6,3 @@
   ansible.builtin.command: which zsh
   register: zsh_path
   changed_when: false
-
-- name: Ensure user shell is set to zsh
-  ansible.builtin.user:
-    name: "{{ ansible_user_id }}"
-    shell: "{{ zsh_path.stdout }}"

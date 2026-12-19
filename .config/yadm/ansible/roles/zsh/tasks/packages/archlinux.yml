@@ -5,6 +5,5 @@
       - zsh
       - zsh-autosuggestions
       - zsh-syntax-highlighting
-      - zsh-theme-powerlevel10k
     state: present
   become: false
